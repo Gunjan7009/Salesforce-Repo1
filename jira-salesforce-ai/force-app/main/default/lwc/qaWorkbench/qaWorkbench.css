@@ -1,0 +1,54 @@
+/* Box Styles */
+.workbench-box {
+    background-color: #ffffff;
+    border: 2px solid #000; /* Consistent bold border */
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.header-box {
+    background-color: #fff;
+    min-height: 80px;
+}
+
+.solution-box {
+    min-height: 250px;
+    border-width: 2px;
+}
+
+/* Pill Buttons */
+.pill-button {
+    border: 2px solid #000;
+    border-radius: 20px;
+    padding: 0 1.5rem;
+    font-weight: bold;
+    color: #000;
+    line-height: 30px;
+    margin-left: 8px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.pill-button:hover {
+    background-color: #f3f3f3;
+}
+
+/* Specific style for Approve button to stand out slightly */
+.btn-approve {
+    background-color: #000;
+    color: #fff;
+}
+.btn-approve:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+/* Text Area Sizing */
+.solution-textarea {
+    --slds-c-textarea-sizing-min-height: 220px;
+}
+
+.action-container {
+    padding: 0 0.5rem;
+}

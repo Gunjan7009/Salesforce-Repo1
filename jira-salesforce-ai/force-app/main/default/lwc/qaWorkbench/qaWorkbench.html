@@ -1,0 +1,79 @@
+<template>
+    <lightning-card title="QA Workbench" icon-name="standard:task2">
+        <div class="slds-p-around_medium">
+            
+            <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={isLocked}>
+                <div class="slds-illustration slds-illustration_small">
+                    <div class="slds-text-longform">
+                        <h3 class="slds-text-heading_medium">Waiting for Technical Architect</h3>
+                        <p class="slds-text-body_regular">The Technical Design must be approved before Test Planning can begin.</p>
+                    </div>
+                </div>
+            </template>
+
+            <template if:false={isLocked}>
+                
+                <div class="workbench-box header-box">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <div class="slds-media slds-media_center">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name="utility:entitlement" size="x-small"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <h3 class="slds-text-heading_small"><strong>{record.Jira_ID__c}</strong></h3>
+                            </div>
+                        </div>
+                        <a href="#" onclick={toggleDescription} class="slds-text-link_reset">
+                            <span class="slds-text-color_weak">{descriptionToggleLabel}</span>
+                        </a>
+                    </div>
+                    
+                    <div class="slds-m-top_small">
+                        <p class="slds-text-title_caps slds-m-bottom_xx-small">Summary</p>
+                        <p class="slds-text-body_regular"><strong>{record.Summary__c}</strong></p>
+                        
+                        <template if:true={showFullDescription}>
+                             <div class="slds-m-top_small slds-border_top slds-p-top_small">
+                                <lightning-formatted-text value={record.Description__c}></lightning-formatted-text>
+                             </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="action-container slds-m-vertical_medium">
+                    <div class="slds-grid slds-gutters slds-grid_vertical-align-end">
+                        <div class="slds-col slds-grow">
+                             <lightning-input 
+                                label="Instructions for QA AI" 
+                                variant="label-hidden"
+                                value={testerPrompt} 
+                                onchange={handlePromptChange} 
+                                placeholder="e.g., Generate positive and negative test cases...">
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-shrink-none">
+                            <button class="slds-button slds-button_neutral pill-button" onclick={handleAskAI}>Ask QA AI</button>
+                            <button class="slds-button slds-button_brand pill-button btn-approve" onclick={handleApprove}>Approve</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="workbench-box solution-box">
+                    <h3 class="slds-text-heading_small slds-m-bottom_x-small slds-text-color_weak">Test Cases</h3>
+                    <lightning-textarea 
+                        variant="label-hidden" 
+                        value={aiResponse} 
+                        onchange={handleResponseChange} 
+                        placeholder="AI Generated Test Cases will appear here..." 
+                        class="solution-textarea">
+                    </lightning-textarea>
+                </div>
+
+            </template>
+        </div>
+    </lightning-card>
+</template>
